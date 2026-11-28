@@ -5,6 +5,8 @@
 | Modul | File | Status |
 |-------|------|--------|
 | POS / Checkout | `docs/features/pos-transactions.md` | ✅ |
+| Dine-in Sessions & Bills | [dine-in.md](features/dine-in.md) | ✅ |
+| Kitchen Operations (KDS) | [kitchen.md](features/kitchen.md) | ✅ |
 | Sales Return | `docs/features/sales-returns.md` | ✅ |
 | Customer Portal (self-service) | `docs/features/customer-portal.md` | ✅ |
 | Offline Mode | `docs/features/offline-mode.md` | ✅ (queue + auto-sync dengan batasan cart) |
@@ -19,6 +21,7 @@
 | Multi-Warehouse & Stock Transfer | `docs/features/multi-warehouse.md` | ✅ |
 | Batch / Expiry Tracking | `docs/features/inventory-stock.md` | ✅ |
 | Composite Products (Kits) | `docs/features/inventory-stock.md` | ✅ |
+| Menu Modifiers | Attach reusable option groups (size, sugar, topping) to menu items with per-product price overrides and snapshot pricing. | [modifiers.md](features/modifiers.md) |
 | Reorder Point | `docs/features/inventory-stock.md` | ✅ |
 | Unit Conversion (Multi-Satuan) | `docs/features/unit-conversion.md` | ✅ |
 

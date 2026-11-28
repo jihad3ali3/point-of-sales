@@ -1,6 +1,6 @@
 import { Head, Link, useForm } from "@inertiajs/react";
+import { BrandMark } from "@/Components/Brand/Logo";
 import {
-    IconShoppingCart,
     IconMail,
     IconLoader2,
     IconArrowLeft,
@@ -32,13 +32,11 @@ export default function ForgotPassword({ status, botGuard }) {
                         <div className="mb-8">
                             <Link
                                 href="/"
-                                className="inline-flex items-center gap-3 mb-6"
+                                className="inline-flex items-center gap-2.5 mb-6"
                             >
-                                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary-500 to-primary-600 flex items-center justify-center">
-                                    <IconShoppingCart size={24} className="text-white" />
-                                </div>
-                                <span className="text-2xl font-bold text-slate-900 dark:text-white">
-                                    Aplikasi Kasir
+                                <BrandMark size={34} />
+                                <span className="text-xl font-bold text-slate-900 dark:text-white">
+                                    Dikasir
                                 </span>
                             </Link>
                             <h1 className="text-3xl font-bold text-slate-900 dark:text-white">

@@ -1,20 +1,30 @@
-import React from "react";
+import React, { useLayoutEffect, useRef } from "react";
 import { usePage } from "@inertiajs/react";
 import { IconLayoutGrid } from "@tabler/icons-react";
 import LinkItem from "@/Components/Dashboard/LinkItem";
 import LinkItemDropdown from "@/Components/Dashboard/LinkItemDropdown";
 import Menu from "@/Utils/Menu";
+import { resolveActiveHref } from "@/Utils/activeMenu";
+import { BrandMark } from "@/Components/Brand/Logo";
+
+let lastSidebarScrollTop = 0;
 
 export default function Sidebar({ sidebarOpen }) {
-    const { auth, storeProfile, appVersion } = usePage().props;
+    const { appVersion } = usePage().props;
+    const { url } = usePage();
     const menuNavigation = Menu();
+    const navRef = useRef(null);
 
-    const storeName = storeProfile?.name || "KASIR";
-    const storeLogo = storeProfile?.logo || null;
-    const storeInitial =
-        storeName?.charAt(0)?.toUpperCase() ||
-        auth?.user?.name?.charAt(0)?.toUpperCase() ||
-        "K";
+    useLayoutEffect(() => {
+        if (navRef.current) {
+            navRef.current.scrollTop = lastSidebarScrollTop;
+        }
+    }, []);
+
+    const menuItems = menuNavigation.flatMap((section) =>
+        section.details.flatMap((detail) => detail.subdetails ?? [detail])
+    );
+    const activeHref = resolveActiveHref(menuItems, url);
 
     return (
         <div
@@ -31,43 +41,25 @@ export default function Sidebar({ sidebarOpen }) {
             {/* Logo */}
             <div className="flex items-center justify-center h-16 border-b border-slate-100 dark:border-slate-800">
                 {sidebarOpen ? (
-                    <div className="flex items-center gap-2">
-                        {storeLogo ? (
-                            <img
-                                src={storeLogo}
-                                alt={storeName}
-                                className="w-10 h-10  object-cover"
-                            />
-                        ) : (
-                            <div className="w-10 h-10  bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center">
-                                <span className="text-white font-bold text-sm">
-                                    {storeInitial}
-                                </span>
-                            </div>
-                        )}
+                    <div className="flex items-center gap-2.5">
+                        <BrandMark size={28} />
                         <span className="text-xl font-bold text-slate-800 dark:text-white truncate">
-                            {storeName}
+                            Dikasir
                         </span>
                     </div>
                 ) : (
-                    storeLogo ? (
-                        <img
-                            src={storeLogo}
-                            alt={storeName}
-                            className="w-9 h-9 rounded-md object-cover"
-                        />
-                    ) : (
-                        <div className="w-9 h-9 rounded-md bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center">
-                            <span className="text-white font-bold text-sm">
-                                {storeInitial}
-                            </span>
-                        </div>
-                    )
+                    <BrandMark size={30} />
                 )}
             </div>
 
             {/* Navigation */}
-            <nav className="dashboard-scrollbar min-h-0 flex-1 overflow-y-auto py-3">
+            <nav
+                ref={navRef}
+                onScroll={(event) => {
+                    lastSidebarScrollTop = event.currentTarget.scrollTop;
+                }}
+                className="dashboard-scrollbar min-h-0 flex-1 overflow-y-auto py-3"
+            >
                 {menuNavigation.map((section, index) => {
                     const hasPermission = section.details.some(
                         (detail) => detail.permissions === true
@@ -117,6 +109,7 @@ export default function Sidebar({ sidebarOpen }) {
                                             href={detail.href}
                                             access={detail.permissions}
                                             sidebarOpen={sidebarOpen}
+                                            active={detail.href === activeHref}
                                         />
                                     );
                                 })}
@@ -130,7 +123,7 @@ export default function Sidebar({ sidebarOpen }) {
             {sidebarOpen && (
                 <div className="p-4 border-t border-slate-100 dark:border-slate-800">
                     <p className="text-[10px] text-slate-400 dark:text-slate-600 text-center">
-                        Point of Sales {appVersion}
+                        Dikasir {appVersion}
                     </p>
                 </div>
             )}

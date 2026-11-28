@@ -93,6 +93,7 @@ class HandleInertiaRequests extends Middleware
                     fn ($join) => $join->on('warehouse_totals.product_id', '=', 'products.id')
                 )
                 ->where('min_stock', '>', 0)
+                ->where('products.track_stock', true)
                 ->where(function ($query) use ($includeLegacy) {
                     $query->whereColumn('warehouse_totals.warehouse_stock', '<=', 'min_stock');
                     if ($includeLegacy) {
@@ -210,7 +211,7 @@ class HandleInertiaRequests extends Middleware
         }
 
         $storeProfile = [
-            'name' => 'Toko Anda',
+            'name' => 'Dikasir',
             'logo' => null,
             'address' => '',
             'phone' => '',
@@ -230,7 +231,7 @@ class HandleInertiaRequests extends Middleware
             }
 
             $storeProfile = [
-                'name' => Setting::getForOutlet('store_name', $outlet, 'Toko Anda'),
+                'name' => Setting::getForOutlet('store_name', $outlet, 'Dikasir'),
                 'logo' => $logo,
                 'address' => Setting::getForOutlet('store_address', $outlet, ''),
                 'phone' => Setting::getForOutlet('store_phone', $outlet, ''),

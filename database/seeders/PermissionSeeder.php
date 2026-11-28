@@ -181,6 +181,19 @@ class PermissionSeeder extends Seeder
         $create('dine-tables-delete');
         $create('dine-orders-access');
         $create('dine-orders-process');
+        $create('dine-bills-access');
+        $create('dine-bills-process');
+
+        // kitchen
+        $create('kitchen-access');
+        $create('kitchen-process');
+        $create('kitchen-manage');
+
+        // modifiers
+        $create('modifiers-access');
+        $create('modifiers-create');
+        $create('modifiers-edit');
+        $create('modifiers-delete');
 
         app(PermissionRegistrar::class)->forgetCachedPermissions();
     }
